@@ -1,1 +1,13 @@
-﻿db.php
+config/environment
+config/development.ini
+config/production.ini
+
+logs/*
+!logs/.gitkeep
+
+/db.php
+*.sql
+*.sqlite
+
+.idea/
+.DS_Store
