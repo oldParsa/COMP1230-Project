@@ -1,5 +1,6 @@
 <?php
 
+use App\Config;
 use App\DatabaseUnavailable;
 
 function db(): PDO {
@@ -7,16 +8,13 @@ function db(): PDO {
     static $pdo = null;
 
     if ($pdo === null) {
-        $host = "localhost";
-        $database = "Your_Database_Name";
-        $username = "Your_Username";
-        $password = "Your_Password";
+        $database = Config::get('database');
 
         try {
             $pdo = new PDO(
-                "mysql:host=$host;dbname=$database;charset=utf8mb4",
-                $username,
-                $password,
+                'mysql:host=' . $database['host'] . ';dbname=' . $database['name'] . ';charset=utf8mb4',
+                $database['user'],
+                $database['password'],
                 [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -24,6 +22,7 @@ function db(): PDO {
                 ]
             );
         } catch (PDOException $exception) {
+            // Only a failed connection becomes DatabaseUnavailable (503).
             throw new DatabaseUnavailable('The database connection failed.', 0, $exception);
         }
     }

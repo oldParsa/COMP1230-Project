@@ -25,7 +25,7 @@ function notFound(): void {
     exit;
 }
 
-function forbidden(string $message): void {
+function forbidden(string $message = 'You can only change your own study groups.'): void {
 
     http_response_code(403);
     View::render('forbidden', ['title' => 'Forbidden', 'message' => $message]);

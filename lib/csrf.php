@@ -17,6 +17,10 @@ function requireCsrf(): void {
 
     $csrf = $_POST['csrf'] ?? null;
     if (!is_string($csrf) || !hash_equals(csrfToken(), $csrf)) {
+        $logger = \App\Logger::current();
+        if ($logger !== null) {
+            $logger->warning('form token refused');
+        }
         forbidden('This form was not received from this website. Please try again later.');
     }
 }

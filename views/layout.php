@@ -20,10 +20,7 @@
 
         <?php if (isset($_SESSION['user_id'])): ?>
 
-            <span>
-                Logged in as
-                <?= e($_SESSION['display_name']) ?>
-            </span>
+            <span>Logged in as <?= e($_SESSION['display_name']) ?></span>
 
             <span>
                 <a href="<?= e(url('/my-groups')) ?>">My groups</a>

@@ -6,13 +6,16 @@ use App\View;
 
 class GroupController
 {
-    public function __construct(private GroupModel $groups, private View $view)
+    private GroupModel $groups;
+
+    public function __construct()
     {
+        $this->groups = new GroupModel(db());
     }
 
-    public function list(): void
+    public function index(): void
     {
-        $this->view->show('groups/list', [
+        View::render('groups/list', [
             'title'  => 'Study Groups',
             'groups' => $this->groups->all(),
             'me'     => currentUserId(),
@@ -117,7 +120,7 @@ class GroupController
 
     private function showAddForm(array $values, array $errors): void
     {
-        $this->view->show('groups/add', [
+        View::render('groups/add', [
             'title'       => 'Add a study group',
             'values'      => $values,
             'errors'      => $errors,
@@ -128,7 +131,7 @@ class GroupController
 
     private function showEditForm(int $id, array $values, array $errors): void
     {
-        $this->view->show('groups/edit', [
+        View::render('groups/edit', [
             'title'       => 'Edit study group',
             'values'      => $values,
             'errors'      => $errors,
