@@ -1,9 +1,9 @@
 <?php
 
 $members = [
-    ['name' => 'Parsa Modheji',   'id' => '101561837', 'user' => 'f6561837', 'video' => ''],
-    ['name' => 'Phung Chau Tran', 'id' => '101566705', 'user' => 'f6566705', 'video' => ''],
-    ['name' => 'Micheal Logan',   'id' => '101607619', 'user' => 'f6607619', 'video' => ''],
+    ['name' => 'Parsa Modheji',   'id' => '101561837', 'user' => 'f6561837', 'video' => 'Parsa_video.mp4'],
+    ['name' => 'Phung Chau Tran', 'id' => '101566705', 'user' => 'f6566705', 'video' => 'Chau_video.mp4'],
+    ['name' => 'Micheal Logan',   'id' => '101607619', 'user' => 'f6607619', 'video' => 'Mike_video.mp4'],
 ];
 $declarations = ['aud-phase1.pdf' => 'Phase 1', 'aud-phase2.pdf' => 'Phase 2',
                  'aud-phase3.pdf' => 'Phase 3', 'aud-video.pdf' => 'Video'];
@@ -27,15 +27,15 @@ $declarations = ['aud-phase1.pdf' => 'Phase 1', 'aud-phase2.pdf' => 'Phase 2',
         <tr>
             <td><?= e($member['name']) ?></td>
             <td><?= e($member['id']) ?></td>
-            <td><a href="<?= e($copy) ?>"><?= e($copy) ?></a></td>
+            <td><a href="<?= e($copy) ?>" target="_blank"><?= e($copy) ?></a></td>
             <td>
                 <?php foreach ($declarations as $file => $label): ?>
-                    <a href="<?= e($copy . $file) ?>"><?= e($label) ?></a>
+                    <a href="<?= e($copy . $file) ?>" target="_blank"><?= e($label) ?></a><br>
                 <?php endforeach; ?>
             </td>
             <td>
                 <?php if ($member['video'] !== ''): ?>
-                    <a href="<?= e($member['video']) ?>">Video</a>
+                    <a href="<?= e($member['video']) ?>" target="_blank">Watch video</a>
                 <?php else: ?>
                     Coming soon
                 <?php endif; ?>

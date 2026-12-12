@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phase 2 feedback</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#222;background:#fff}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1.5rem}
+th,td{border:1px solid #ccc;padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:#f2f2f2} td:last-child,th:last-child{white-space:nowrap;text-align:right}
+tr.lost td{background:#fff4f4} .why{color:#a00;font-size:.9em;margin-top:.2rem} .why ul{margin:.2rem 0 0 1.1rem;padding:0}
+.total{font-size:1.3rem;font-weight:bold} .small{color:#555;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>COMP1230 Group Project — Phase 2 feedback</h1>
+<p>Parsa Modheji · Team 6 · Copy checked: https://f6561837.gblearn.com/comp1230/assignments/project/<br><span class="small">Checked 2026-11-24 13:32 EST</span></p>
+<h2>Checklist (22 marks)</h2>
+<table><tr><th>#</th><th>Check</th><th>Mark</th></tr><tr class="ok"><td>1</td><td>The home page lists the two sample groups and tester1 can log in</td><td>1 / 1</td></tr><tr class="ok"><td>1</td><td>A new group can be created</td><td>1 / 1</td></tr><tr class="ok"><td>2</td><td>Each sample group shows capacity − 1 places left, because its owner is a member</td><td>1 / 1</td></tr><tr class="ok"><td>2</td><td>A group shows one place fewer after someone joins</td><td>1 / 1</td></tr><tr class="ok"><td>3</td><td>The group page shows the title, course, time, place and capacity</td><td>1 / 1</td></tr><tr class="ok"><td>3</td><td>The group page lists its members&#039; display names, including the owner</td><td>1 / 1</td></tr><tr class="ok"><td>4</td><td>Joining a group adds the user to its member list</td><td>2 / 2</td></tr><tr class="ok"><td>5</td><td>Leaving a group removes the user from its member list</td><td>2 / 2</td></tr><tr class="ok"><td>6</td><td>Joining a full group shows &quot;This study group is full.&quot; and does not add the user</td><td>2 / 2</td></tr><tr class="ok"><td>7</td><td>Not the owner: opening the edit page gives 403 and &quot;You can only change your own study groups.&quot;</td><td>1 / 1</td></tr><tr class="ok"><td>7</td><td>Not the owner: a POST with a valid token to group-edit.php?id=N gives 403 and changes nothing</td><td>1 / 1</td></tr><tr class="ok"><td>7</td><td>Not the owner: a POST with a valid token to group-delete.php gives 403 and the group stays</td><td>1 / 1</td></tr><tr class="ok"><td>8</td><td>The owner can still edit and delete their own group</td><td>1 / 1</td></tr><tr class="ok"><td>9</td><td>Every POST form on the register, login, create, edit, home and group pages has a hidden csrf field</td><td>1 / 1</td></tr><tr class="ok"><td>9</td><td>Logged in, creating a group without the token gives 403 and adds nothing</td><td>1 / 1</td></tr><tr class="ok"><td>9</td><td>Logged in, deleting your own group without the token gives 403 and the group stays</td><td>1 / 1</td></tr><tr class="ok"><td>10</td><td>my-groups.php lists a group the user owns</td><td>1 / 1</td></tr><tr class="ok"><td>10</td><td>my-groups.php lists a group the user joined</td><td>1 / 1</td></tr><tr class="ok"><td>11</td><td>A logged-out POST to group-join.php, with a valid token from the same session, redirects to login.php</td><td>1 / 1</td></tr>
+<tr><th></th><th>Checklist total</th><th>22 / 22</th></tr></table>
+<h2>Code (8 marks)</h2>
+<table><tr><th>Criterion</th><th>Mark</th></tr><tr><td>The CSRF token is made with bin2hex(random_bytes(32)), kept in the session, and checked with hash_equals() once for every POST, before anything changes</td><td>2 / 2</td></tr><tr><td>Edit and delete check the owner on the server, from the database, before any change; the &quot;full&quot; rule and the member rules for joining and leaving are checked on the server</td><td>2 / 2</td></tr><tr><td>Every query is a prepared statement with placeholders (1), and the places-left count comes from one SQL query that uses JOIN, COUNT and GROUP BY (1)</td><td>2 / 2</td></tr><tr><td>Every value from the user or the database is printed with htmlspecialchars(), including inside attributes; the header, footer and token functions are shared</td><td>2 / 2</td></tr>
+<tr><th>Code total</th><th>8 / 8</th></tr></table>
+
+
+<h2>Phase 2 total</h2>
+<table><tr><td>Checklist + code</td><td>30 / 30</td></tr><tr><td>aud-phase2.pdf found</td><td>0</td></tr><tr><td>Team page complete</td><td>0</td></tr>
+<tr><th>Phase 2 mark</th><th class="total">30 / 30</th></tr></table>
+<p class="small">This page was written into your project folder by the instructor. It is behind your account's password, so only you
+and the instructor can open it. Questions about your mark go to the instructor within one week.</p>
+</body>
+</html>
