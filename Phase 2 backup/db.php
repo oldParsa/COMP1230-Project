@@ -1,9 +1,9 @@
 ﻿<?php
 
 $host = "localhost";
-$database = "f6561837_project";
-$user = "f6561837_Parsa";
-$pass = "sqlpassword";
+$database = "Your_Database_Name";
+$user = "Your_Username";
+$pass = "Your_Password";
 
 return new PDO(
     "mysql:host=$host;dbname=$database;charset=utf8mb4",
