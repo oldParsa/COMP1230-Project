@@ -3,7 +3,7 @@
 $members = [
     ['name' => 'Parsa Modheji',   'id' => '101561837', 'user' => 'f6561837', 'video' => 'Parsa_video.mp4'],
     ['name' => 'Phung Chau Tran', 'id' => '101566705', 'user' => 'f6566705', 'video' => 'Chau_video.mp4'],
-    ['name' => 'Micheal Logan',   'id' => '101607619', 'user' => 'f6607619', 'video' => 'Mike_video.mp4'],
+    ['name' => 'Micheal Logan',   'id' => '101607619', 'user' => 'f6607619', 'video' => 'https://www.youtube.com/watch?v=T0nRFGY1Rik'],
 ];
 $declarations = ['aud-phase1.pdf' => 'Phase 1', 'aud-phase2.pdf' => 'Phase 2',
                  'aud-phase3.pdf' => 'Phase 3', 'aud-video.pdf' => 'Video'];
