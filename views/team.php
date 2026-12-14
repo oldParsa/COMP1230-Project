@@ -1,8 +1,8 @@
 <?php
 
 $members = [
-    ['name' => 'Parsa Modheji',   'id' => '101561837', 'user' => 'f6561837', 'video' => 'Parsa_video.mp4'],
-    ['name' => 'Phung Chau Tran', 'id' => '101566705', 'user' => 'f6566705', 'video' => 'Chau_video.mp4'],
+    ['name' => 'Parsa Modheji',   'id' => '101561837', 'user' => 'f6561837', 'video' => 'https://drive.google.com/file/d/1qY4eZldrOJSpjWF5_y477me0BKRXdmHL/view'],
+    ['name' => 'Phung Chau Tran', 'id' => '101566705', 'user' => 'f6566705', 'video' => 'https://www.youtube.com/watch?v=IvCUkV4nv18'],
     ['name' => 'Micheal Logan',   'id' => '101607619', 'user' => 'f6607619', 'video' => 'https://www.youtube.com/watch?v=T0nRFGY1Rik'],
 ];
 $declarations = ['aud-phase1.pdf' => 'Phase 1', 'aud-phase2.pdf' => 'Phase 2',
